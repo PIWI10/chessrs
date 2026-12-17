@@ -1,0 +1,37 @@
+[package]
+name = "chessrs"
+description = "ChessRS: Chess.com in a real native desktop window (Rust, Linux / Windows / macOS)."
+version = "0.2.0"
+edition = "2024"
+license = "MIT"
+repository = "https://github.com/PIWI10/chessrs"
+publish = false
+
+[[bin]]
+name = "chessrs"
+path = "src/main.rs"
+
+# Linux: the webshell base of webapps-rs (WebKitGTK window, profile, single
+# instance, D-Bus control from the command line).
+[target.'cfg(target_os = "linux")'.dependencies]
+webshell = { git = "https://github.com/PIWI10/webapps-rs", rev = "74ff7d3e72779b653d2a0268c4db94d6b02908be" }
+
+# Windows (WebView2) and macOS (WKWebView): a small tao + wry window.
+[target.'cfg(not(target_os = "linux"))'.dependencies]
+tao = "0.37"
+wry = "0.57"
+png = "0.18"
+dirs = "6"
+open = "5"
+serde_json = "1"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+muda = "0.17"
+
+[target.'cfg(windows)'.build-dependencies]
+winresource = "0.1"
+
+[profile.release]
+lto = "thin"
+codegen-units = 4
+strip = true
